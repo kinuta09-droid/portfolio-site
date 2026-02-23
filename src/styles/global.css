@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #0ea5e9;
+  --color-brand-foreground: #ffffff;
+  --color-brand-accent: #10b981;
+}
+
+body {
+  font-family: 'Inter', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+  color: #333333;
+  background-color: #f8fafc;
+}

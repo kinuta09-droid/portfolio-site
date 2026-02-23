@@ -1,0 +1,274 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Kinuta09's PORTFOLIO | Canva×AI 動画・画像編集">
+  {/* Hero Section */}
+  <section class="relative overflow-hidden bg-slate-900 pt-32 pb-40 lg:pt-48 lg:pb-56 border-b border-slate-800 text-white">
+    {/* 背景のサイバーな装飾 */}
+    <div class="absolute inset-0 z-0">
+      <div class="absolute top-0 right-[-20%] w-[70vw] h-[70vw] bg-brand/20 blur-[120px] rounded-full pointer-events-none mix-blend-screen"></div>
+      <div class="absolute bottom-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-brand-accent/20 blur-[100px] rounded-full pointer-events-none mix-blend-screen"></div>
+      <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik00MCAwaC0xdjQwaDFWMHoiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wMykiLz4KPHBhdGggZD0iTTAgNDBoNDBWMzlIMHYxeiIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIvPgo8L3N2Zz4=')] opacity-30"></div>
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+      {/* テキストとボタンのブロック（幅を絞り、被りを防ぐ） */}
+      <div class="flex-1 text-center lg:text-left max-w-2xl lg:max-w-xl xl:max-w-2xl mx-auto lg:mx-0 z-20">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-brand-foreground text-sm font-semibold mb-8 backdrop-blur-sm">
+          <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.8)]"></span>
+          Available for Freelance Work
+        </div>
+        <h1 class="text-5xl md:text-6xl lg:text-[5rem] xl:text-[5.5rem] font-black tracking-tighter text-white mb-8 leading-[1.1]">
+          最短納品、<br class="hidden lg:block"/>最良品質。
+        </h1>
+        <p class="text-xl md:text-2xl font-light text-slate-300 mb-6 leading-relaxed">
+          人間の心と<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-brand-accent font-bold">AIの速度</span>が、<br />
+          あなたのプロジェクトを加速させる。
+        </p>
+        <p class="text-base md:text-lg text-slate-400 mb-10 leading-relaxed font-light">
+          Canvaによる大量の画像・動画編集を、人間が監督しAIが完遂します。<br />
+          投資家のシビアな目で品質をチェックし、イレギュラーにも柔軟に対応。<br />
+          圧倒的なコストパフォーマンスと安心感をご体験ください。
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center">
+          <a href="#projects" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-brand to-cyan-500 text-white font-bold text-lg hover:from-cyan-500 hover:to-brand transition-all shadow-[0_0_20px_rgba(14,165,233,0.4)] transform hover:-translate-y-1">
+            実績を見る
+          </a>
+          <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 backdrop-blur-md text-white border border-white/20 font-bold text-lg hover:bg-white/20 transition-all">
+            お見積り・相談
+          </a>
+        </div>
+      </div>
+      
+      {/* 巨大なビジュアル要素（ヒーローグラフィック） */}
+      <div class="flex-1 relative hidden lg:block z-10 pl-4 lg:pl-12 mt-8 lg:mt-0">
+        <div class="relative w-full aspect-square max-w-lg mx-auto transform perspective-[1200px] rotate-y-[-12deg] rotate-x-[8deg] group">
+          {/* メインの画像とガラス風パネルの統合 */}
+          {/* 強制マスキング[-webkit-mask-image:-webkit-radial-gradient(white,black)]を追加しoverflowバグを完全に修正 */}
+          <div class="absolute inset-0 rounded-3xl overflow-hidden shadow-[0_30px_60px_rgba(0,0,0,0.6)] border border-white/30 isolate bg-slate-900 [-webkit-mask-image:-webkit-radial-gradient(white,black)]">
+            {/* Unsplashから取得した高品質サイバー画像 */}
+            <img 
+              src="/images/hero-cyber.jpg" 
+              alt="AI Automation Concept" 
+              class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700"
+            />
+            {/* 上から被せるグラスモーフィズムのレイヤー */}
+            <div class="absolute inset-0 bg-gradient-to-br from-slate-900/95 via-slate-900/40 to-transparent flex flex-col justify-start items-start text-left p-8 pt-10 backdrop-blur-[2px]">
+              <div class="flex items-center gap-4 mb-4">
+                <div class="w-12 h-12 rounded-full bg-brand/30 backdrop-blur-md flex items-center justify-center border border-white/20 shadow-[0_0_20px_rgba(14,165,233,0.6)]">
+                  <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white tracking-wide">AI × Human Flow</h3>
+              </div>
+              <p class="text-slate-200 font-medium text-sm drop-shadow-md max-w-[85%] leading-relaxed pl-3 border-l-2 border-brand/60">
+                人間の品質管理と機械の生産性が交差する、<br/>次世代のアウトプットエンジン。
+              </p>
+            </div>
+          </div>
+          
+          {/* 装飾用の浮遊パネル群 (ダイナミックはみ出し + 高度なガラスモーフ) */}
+          <div class="absolute -top-16 -right-24 w-56 h-56 rounded-2xl shadow-[0_25px_50px_rgba(0,0,0,0.5)] overflow-hidden border border-white/30 animate-float z-20">
+            <img src="/images/hero-sub1.jpg" alt="Data Analytics" class="absolute inset-0 w-full h-full object-cover opacity-70 mix-blend-luminosity" />
+            <div class="absolute inset-0 bg-gradient-to-br from-brand-accent/30 to-slate-900/60 backdrop-blur-md"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+               <div class="w-16 h-16 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center backdrop-blur-xl shadow-inner">
+                 <svg class="w-8 h-8 text-white drop-shadow-lg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+                 </svg>
+               </div>
+            </div>
+          </div>
+          
+          <div class="absolute -bottom-16 -left-12 w-72 h-36 rounded-2xl shadow-[0_40px_80px_rgba(0,0,0,0.7)] overflow-hidden border border-white/30 animate-float-delayed z-20">
+            <img src="/images/hero-sub2.jpg" alt="AI Core" class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-overlay" />
+            <div class="absolute inset-0 bg-gradient-to-r from-brand/50 to-transparent backdrop-blur-lg"></div>
+            <div class="absolute bottom-5 left-5">
+              <div class="flex items-center gap-3 bg-slate-900/40 px-3 py-1.5 rounded-full border border-white/10 backdrop-blur-md">
+                 <span class="w-2.5 h-2.5 rounded-full bg-brand-accent relative flex justify-center items-center">
+                   <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-accent opacity-75"></span>
+                 </span>
+                 <span class="text-xs font-bold text-white tracking-widest drop-shadow">SYSTEM ONLINE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Value Proposition (The Augmented Edge) */}
+  <section id="about" class="py-24 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">なぜ、私を選ぶのか</h2>
+        <p class="mt-4 text-slate-600 max-w-2xl mx-auto">手作業の限界を超え、AIの不安定さを人間がカバーする。最も確実でコストパフォーマンスに優れた外注体験を提供します。</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        {/* Card 1 */}
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-2 h-full bg-brand"></div>
+          <div class="w-12 h-12 bg-blue-100 text-brand rounded-xl flex items-center justify-center mb-6 relative z-10">
+             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+               <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+             </svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3 relative z-10">圧倒的な生産力</h3>
+          <p class="text-slate-600 leading-relaxed relative z-10">
+            AIとCanva連携による高速処理プロセスを構築。数日かかる大量の画像や動画のバリエーション出しを、数時間〜1日で完遂します。
+          </p>
+        </div>
+
+        {/* Card 2 */}
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-2 h-full bg-brand-accent"></div>
+          <div class="w-12 h-12 bg-green-100 text-brand-accent rounded-xl flex items-center justify-center mb-6 relative z-10">
+             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+             </svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3 relative z-10">厳格な品質管理</h3>
+          <p class="text-slate-600 leading-relaxed relative z-10">
+            AI特有の文字切れや不自然な日本語は見逃しません。投資家のシビアな目で、納品前に全件を人間の手で厳格に品質チェックします。
+          </p>
+        </div>
+
+        {/* Card 3 */}
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-2 h-full bg-amber-400"></div>
+          <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center mb-6 relative z-10">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3 relative z-10">ブレない安定感</h3>
+          <p class="text-slate-600 leading-relaxed relative z-10">
+            介護職の経験を活かしたホスピタリティと、毎日の水泳で培われた強靭な規律。納期遅延や連絡漏れというトラブルとは無縁です。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Projects Placeholder */}
+  <section id="projects" class="py-24 bg-white border-t border-slate-100">
+     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-end mb-12">
+            <div>
+              <h2 class="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">制作実績</h2>
+              <p class="mt-4 text-slate-600">自動化による大量生成と、丁寧なアジャストの実例。</p>
+            </div>
+            <a href="#" class="hidden sm:block text-brand font-medium hover:text-brand-accent transition-colors">すべて見る &rarr;</a>
+        </div>
+        
+        {/* Placeholder grid for generated assets */}
+        {/* Coming Soon Projects placeholder */}
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+           {[1, 2, 3].map((item) => (
+             <div class="group relative opacity-70">
+               <div class="aspect-video bg-slate-200 rounded-xl overflow-hidden mb-4 relative flex items-center justify-center border border-slate-300">
+                 {/* サムネイルのダミー画像（非表示化しComing Soonを被せる） */}
+                 <div class="absolute inset-0 bg-slate-800/10 backdrop-blur-sm z-10 flex flex-col items-center justify-center">
+                   <svg class="w-10 h-10 text-slate-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                   </svg>
+                   <span class="text-slate-600 font-bold tracking-widest uppercase">Coming Soon</span>
+                 </div>
+               </div>
+               <div class="flex gap-2 mb-2">
+                 <span class="text-xs font-semibold px-2 py-1 bg-slate-100 text-slate-400 rounded-md">Secret</span>
+               </div>
+               <h4 class="text-lg font-bold text-slate-400 transition-colors">Porting Evidence...</h4>
+               <p class="text-sm text-slate-400 mt-2 line-clamp-2">具体的なポートフォリオ（実績）は現在AIエンジンを通じて生成・選定中です。</p>
+             </div>
+           ))}
+        </div>
+        <div class="text-center mt-12 sm:hidden">
+            <a href="#" class="text-brand font-medium hover:text-brand-accent transition-colors">すべて見る &rarr;</a>
+        </div>
+     </div>
+  </section>
+
+  {/* Contact & Call to action */}
+  <section id="contact" class="py-24 bg-slate-900 text-white relative overflow-hidden">
+     <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-lg h-full bg-brand/20 blur-[100px] pointer-events-none"></div>
+     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-5xl font-bold mb-6">あなたの時間は、もっとクリエイティブな仕事に。</h2>
+          <p class="text-lg text-slate-300 max-w-2xl mx-auto">
+             退屈な画像の量産やリサイズは、プロフェッショナルな「AI工場」にお任せください。<br />
+             ご予算・納期に応じた最適なプランをご提案します。
+          </p>
+        </div>
+
+        {/* Contact Form */}
+        <div class="max-w-2xl mx-auto bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 sm:p-10 shadow-2xl">
+          <form class="space-y-6" action="#" method="POST" onsubmit="event.preventDefault(); alert('デモ用フォームです。実際の運用時はここにNetlify FormsやFormspree等のエンドポイントを設定します。');">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="name" class="block text-sm font-medium text-slate-300 mb-2">お名前 / 会社名</label>
+                <input type="text" id="name" name="name" class="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all" placeholder="山田 太郎" required />
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-slate-300 mb-2">メールアドレス</label>
+                <input type="email" id="email" name="email" class="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all" placeholder="info@example.com" required />
+              </div>
+            </div>
+            
+            <div>
+              <label for="message" class="block text-sm font-medium text-slate-300 mb-2">ご相談内容 / 案件の概要</label>
+              <textarea id="message" name="message" rows="5" class="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all" placeholder="現在、週に20本のYouTube用サムネイル作成を外注したく考えており..." required></textarea>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-6 pt-4">
+              <p class="text-sm text-slate-400">
+                お急ぎの場合は <a href="#" class="text-brand hover:underline">クラウドワークス経由</a> でも承ります。
+              </p>
+              <button type="submit" class="w-full sm:w-auto px-10 py-4 rounded-full bg-gradient-to-r from-brand to-cyan-500 text-white font-bold tracking-wider hover:from-cyan-500 hover:to-brand transition-all shadow-[0_0_20px_rgba(14,165,233,0.4)] hover:shadow-[0_0_30px_rgba(16,185,129,0.5)] transform hover:-translate-y-1">
+                メッセージを送信
+              </button>
+            </div>
+          </form>
+        </div>
+     </div>
+  </section>
+</Layout>
+
+<style is:global>
+  /* プレミアムな浮遊アニメーションの定義 */
+  @keyframes float {
+    0% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-20px) rotate(1deg);
+    }
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+  }
+
+  @keyframes float-delayed {
+    0% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(15px) rotate(-1deg);
+    }
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float-delayed 8s ease-in-out infinite;
+    animation-delay: 2s;
+  }
+</style>
