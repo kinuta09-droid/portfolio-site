@@ -1,13 +1,109 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Design tokens — pf.j-or-y.com system
+   monochrome · flat (no shadows) · 4px grid · tight display leading
+   ========================================================================== */
 @theme {
-  --color-brand: #0ea5e9;
-  --color-brand-foreground: #ffffff;
-  --color-brand-accent: #10b981;
+  /* ---- Colour ------------------------------------------------------------
+     Two-tone by design: acid surface + black ink. Nothing else competes.   */
+  --color-surface: #b0fd35;
+  --color-elevated: #a7f032;
+  --color-ink: #000000;
+  --color-muted: #6b6b6b;
+  --color-paper: #ffffff;
+
+  /* ---- Type -------------------------------------------------------------- */
+  --font-display: "Frank Ruhl Libre", "Times New Roman", serif;
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
+  /* 13 / 15 / 20 body ladder, then the two display steps (188px cap) */
+  --text-micro: 13px;
+  --text-micro--line-height: 1.15;
+  --text-body: 15px;
+  --text-body--line-height: 1.8;
+  --text-lead: 20px;
+  --text-lead--line-height: 1.6;
+  --text-title: clamp(2rem, 4.5vw, 3.5rem);
+  --text-title--line-height: 1.15;
+  --text-display: clamp(3.5rem, 12vw, 11.75rem);
+  --text-display--line-height: 1;
+  --text-hero: clamp(4.5rem, 21vw, 18rem);
+  --text-hero--line-height: 0.92;
+
+  /* ---- Shape -------------------------------------------------------------
+     One radius. Introducing a second one breaks the vocabulary.            */
+  --radius-token: 8px;
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --animate-ticker: ticker 38s linear infinite;
 }
 
-body {
-  font-family: 'Inter', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
-  color: #333333;
-  background-color: #f8fafc;
+@keyframes ticker {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-jp);
+    font-size: var(--text-body);
+    line-height: 1.8;
+    /* Tighten JP punctuation so it sits on the same grid as the Latin type */
+    font-feature-settings: "palt" 1;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-surface);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Micro label — the connective tissue of the whole layout.
+     Poppins, 13px, uppercase, wide tracking, tight leading. */
+  .label {
+    font-family: var(--font-sans);
+    font-size: var(--text-micro);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* Photography is forced into the palette: no third colour ever enters. */
+  .duotone {
+    filter: grayscale(1) contrast(1.15) brightness(1.05);
+    mix-blend-mode: multiply;
+  }
 }

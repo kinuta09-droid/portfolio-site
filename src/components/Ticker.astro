@@ -1,0 +1,32 @@
+---
+interface Props {
+  items: string[];
+  /** 反転面（黒地）で使うか、サーフェス上のヘアライン帯として使うか */
+  invert?: boolean;
+}
+
+const { items, invert = true } = Astro.props;
+
+// translate3d(-50%) でループさせるため、同一の並びを2本敷く
+const track = [...items, ...items];
+---
+
+<div
+  class:list={[
+    'overflow-hidden border-y py-4',
+    invert ? 'border-ink bg-ink text-surface' : 'border-ink bg-elevated text-ink',
+  ]}
+>
+  <div class="flex w-max animate-ticker items-center will-change-transform" aria-hidden="true">
+    {
+      track.map((item) => (
+        <span class="label flex shrink-0 items-center">
+          <span class="px-5">{item}</span>
+          <span class="text-current/40">/</span>
+        </span>
+      ))
+    }
+  </div>
+
+  <span class="sr-only">{items.join('、')}</span>
+</div>

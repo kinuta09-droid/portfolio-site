@@ -6,7 +6,19 @@ interface Props {
   description?: string;
 }
 
-const { title, description = "Kinuta09's PORTFOLIO - CanvaとAIを活用した最速・最高品質のポートフォリオ" } = Astro.props;
+const {
+  title,
+  description = "Kinuta09's PORTFOLIO — CanvaとAIによる画像・動画編集。人が監督し、AIが量産する制作パイプライン。",
+} = Astro.props;
+
+// GitHub Pages はサブパス配信のため、静的アセットは必ず base を通す
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const nav = [
+  { href: '#work', label: 'Work', index: '01' },
+  { href: '#approach', label: 'Approach', index: '02' },
+  { href: '#process', label: 'Process', index: '03' },
+];
 ---
 
 <!DOCTYPE html>
@@ -14,45 +26,94 @@ const { title, description = "Kinuta09's PORTFOLIO - CanvaとAIを活用した�
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <meta name="generator" content={Astro.generator} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&family=Poppins:wght@400;600&family=Noto+Sans+JP:wght@400;500&display=swap"
+    />
+
     <title>{title}</title>
   </head>
-  <body class="min-h-screen flex flex-col antialiased text-slate-800 bg-slate-50 selection:bg-brand selection:text-white">
-    
-    {/* ヘッダー */}
-    <header class="fixed w-full top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <a href="/" class="text-xl font-bold tracking-tighter text-slate-900 group">
-          Kinuta09's <span class="text-brand group-hover:text-brand-accent transition-colors">PORTFOLIO</span>
+
+  <body class="min-h-screen bg-surface text-ink antialiased">
+    <a
+      href="#main"
+      class="label sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-token focus:bg-ink focus:px-4 focus:py-4 focus:text-surface"
+    >
+      Skip to content
+    </a>
+
+    <!-- ヘッダー：サーフェス色のまま、境界はヘアラインのみ（影なし） -->
+    <header class="fixed inset-x-0 top-0 z-50 border-b border-ink bg-surface">
+      <div class="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-5 lg:px-20">
+        <a href={`${base}/`} class="flex items-baseline gap-4">
+          <span class="font-display text-2xl italic leading-none">Kinuta09</span>
+          <span class="label hidden text-muted sm:inline">Portfolio</span>
         </a>
-        <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-600">
-          <a href="#about" class="hover:text-brand transition-colors">強み</a>
-          <a href="#skills" class="hover:text-brand transition-colors">スキル</a>
-          <a href="#projects" class="hover:text-brand transition-colors">制作実績</a>
-          <a href="#contact" class="px-4 py-2 rounded-full bg-slate-900 text-white hover:bg-brand transition-colors">お問い合わせ</a>
+
+        <nav class="flex items-center gap-5 lg:gap-10">
+          {
+            nav.map((item) => (
+              <a
+                href={item.href}
+                class="label group hidden items-baseline gap-2 transition-opacity hover:opacity-50 md:flex"
+              >
+                <span class="text-muted">{item.index}</span>
+                <span>{item.label}</span>
+              </a>
+            ))
+          }
+          <a
+            href="#contact"
+            class="label rounded-token bg-ink px-4 py-2.5 text-surface transition-opacity hover:opacity-80"
+          >
+            Contact
+          </a>
         </nav>
       </div>
     </header>
 
-    {/* メインコンテンツ */}
-    <main class="flex-grow pt-16">
+    <main id="main" class="pt-16">
       <slot />
     </main>
 
-    {/* フッター */}
-    <footer class="bg-slate-900 text-slate-400 py-12 mt-20 border-t border-slate-800">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-        <div class="text-sm">
-          &copy; {new Date().getFullYear()} Kinuta09's PORTFOLIO. All rights reserved.
+    <!-- フッター：反転面。ページ全体で唯一のベタ黒ブロック -->
+    <footer class="border-t border-ink bg-ink text-surface">
+      <div class="mx-auto max-w-[1600px] px-5 py-20 lg:px-20">
+        <div class="flex flex-col gap-20 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p class="label mb-5 text-surface/60">Open for work — 2026</p>
+            <p class="font-display text-display leading-none">
+              Let&rsquo;s<span class="italic"> build.</span>
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-5 lg:items-end">
+            <a
+              href="#contact"
+              class="label rounded-token border border-surface px-5 py-4 text-center transition-colors hover:bg-surface hover:text-ink"
+            >
+              見積りを依頼する
+            </a>
+            <div class="label flex gap-5 text-surface/60">
+              <a href="#" class="transition-colors hover:text-surface">CrowdWorks</a>
+              <a href="#" class="transition-colors hover:text-surface">X</a>
+            </div>
+          </div>
         </div>
-        <div class="flex gap-4">
-          <a href="#" class="hover:text-white transition-colors">CrowdWorks</a>
-          <a href="#" class="hover:text-white transition-colors">Twitter</a>
+
+        <div
+          class="label mt-20 flex flex-col gap-4 border-t border-surface/30 pt-5 text-surface/60 sm:flex-row sm:justify-between"
+        >
+          <span>&copy; {new Date().getFullYear()} Kinuta09</span>
+          <span>Canva × AI — 画像・動画編集</span>
         </div>
       </div>
     </footer>
-
   </body>
 </html>
